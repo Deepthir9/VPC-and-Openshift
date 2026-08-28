@@ -1,0 +1,40 @@
+# terraform.tfvars.example
+#
+# Copy this file to terraform.tfvars and fill in the values.
+# Never commit terraform.tfvars to version control — it is listed in .gitignore.
+#
+# Supply the API key via the environment variable instead of this file:
+#   export TF_VAR_ibmcloud_api_key="<your-api-key>"
+
+# ------------------------------------------------------------------
+# Required
+# ------------------------------------------------------------------
+
+# IBM Cloud resource group that will own all provisioned resources.
+resource_group_name = "my-resource-group"
+
+# ------------------------------------------------------------------
+# Optional overrides (defaults shown)
+# ------------------------------------------------------------------
+
+# Short prefix prepended to every resource name.
+prefix = "ocp-platform"
+
+# IBM Cloud region (us-south | eu-de | eu-gb | au-syd | jp-tok | …).
+region = "us-south"
+
+# OpenShift version — null uses the IBM Cloud current default.
+# ocp_version = "4.17"
+
+# Worker node flavour.  See:
+#   https://cloud.ibm.com/docs/openshift?topic=openshift-vpc-flavors
+worker_machine_type = "bx2.4x16"
+
+# Worker nodes per availability zone (3 zones → total = workers_per_zone * 3).
+workers_per_zone = 2
+
+# Set to true to disable the public API endpoint (private cluster).
+disable_public_endpoint = false
+
+# User tags for cost allocation and governance.
+resource_tags = ["env:dev", "team:platform"]
